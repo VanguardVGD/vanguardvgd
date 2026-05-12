@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANGUARD — $VGD | The Reserve Currency of Memecoins</title>
+<meta name="description" content="VANGUARD $VGD — The reserve currency of memecoins. Built on Solana. Community-owned. Gold standard. Zero tax. Renounced.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-bright: #FFD166;
+  --gold-dark: #7A5C1E;
+  --gold-dim: rgba(201,168,76,0.15);
+  --black: #060606;
+  --black-2: #0E0E0E;
+  --black-3: #161616;
+  --black-4: #1E1E1E;
+  --white: #F0EAD6;
+  --white-dim: #A09878;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow Condensed', sans-serif;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s;
+  mix-blend-mode: difference;
+}
+
+/* NOISE */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 24px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(6,6,6,0.95) 0%, transparent 100%);
+  backdrop-filter: blur(10px);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 6px;
+  background: linear-gradient(90deg, var(--white), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--white-dim);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--black);
+  background: var(--gold);
+  padding: 10px 24px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+.nav-cta:hover { background: var(--gold-bright); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 10vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.hero-glow {
+  position: absolute;
+  right: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-line {
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin-bottom: 32px;
+  animation: heroLine 1.5s 0.3s ease forwards;
+}
+
+@keyframes heroLine { to { width: 120px; } }
+
+.hero-tag {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s ease forwards;
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(80px, 14vw, 180px);
+  line-height: 0.85;
+  letter-spacing: 4px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s ease forwards;
+  background: linear-gradient(160deg, var(--white) 30%, var(--gold) 80%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-sub {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(24px, 4vw, 48px);
+  letter-spacing: 8px;
+  color: var(--gold);
+  opacity: 0;
+  animation: fadeUp 0.8s 0.9s ease forwards;
+  margin-top: 8px;
+}
+
+.hero-desc {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--white-dim);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-top: 32px;
+  border-left: 2px solid var(--gold);
+  padding-left: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.1s ease forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 20px;
+  margin-top: 48px;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.3s ease forwards;
+}
+
+.btn-primary {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--black);
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  padding: 16px 36px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-bright);
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+}
+
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-secondary {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  border: 1px solid var(--gold-dark);
+  padding: 16px 36px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+  background: var(--gold-dim);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.8s ease forwards;
+}
+
+.hero-scroll span {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--gold-dark);
+  text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TICKER */
+.ticker {
+  background: var(--black-3);
+  border-top: 1px solid var(--gold-dark);
+  border-bottom: 1px solid var(--gold-dark);
+  padding: 14px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.ticker-inner {
+  display: flex;
+  gap: 0;
+  animation: ticker 20s linear infinite;
+  white-space: nowrap;
+}
+
+.ticker-item {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ticker-item::after {
+  content: '◆';
+  color: var(--gold-dark);
+  font-size: 8px;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* SECTIONS */
+section { padding: 120px 10vw; position: relative; }
+
+.section-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 0 0 60px;
+  height: 1px;
+  background: var(--gold-dark);
+}
+
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 6vw, 80px);
+  letter-spacing: 3px;
+  line-height: 1;
+  margin-bottom: 40px;
+}
+
+/* MANIFESTO */
+.manifesto { background: var(--black-2); }
+
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.manifesto-text p {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--white-dim);
+  line-height: 1.9;
+  margin-bottom: 24px;
+}
+
+.manifesto-text p strong { color: var(--gold); font-weight: 600; }
+
+.manifesto-quote {
+  border: 1px solid var(--gold-dark);
+  border-left: 3px solid var(--gold);
+  padding: 48px 40px;
+  background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+  position: relative;
+}
+
+.manifesto-quote::before {
+  content: '"';
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 120px;
+  color: var(--gold-dark);
+  position: absolute;
+  top: -20px;
+  left: 24px;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.manifesto-quote p {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.2;
+  letter-spacing: 2px;
+  color: var(--white);
+  padding-top: 40px;
+}
+
+.manifesto-quote p em {
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* PILLARS */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 60px;
+  background: var(--gold-dark);
+}
+
+.pillar {
+  background: var(--black-2);
+  padding: 48px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+}
+
+.pillar::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+
+.pillar:hover { background: var(--black-3); }
+.pillar:hover::before { transform: scaleX(1); }
+
+.pillar-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px;
+  color: var(--black-4);
+  line-height: 1;
+  margin-bottom: 16px;
+  transition: color 0.4s;
+}
+
+.pillar:hover .pillar-num { color: rgba(201,168,76,0.1); }
+
+.pillar h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.pillar p {
+  font-size: 15px;
+  color: var(--white-dim);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* TOKENOMICS */
+.tokenomics { background: var(--black-2); }
+
+.token-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: var(--gold-dark);
+  margin-bottom: 60px;
+}
+
+.token-stat {
+  background: var(--black-3);
+  padding: 36px 28px;
+  text-align: center;
+}
+
+.token-stat label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--white-dim);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.token-stat .val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.token-stat .sub {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: var(--gold-dark);
+  margin-top: 6px;
+}
+
+.dist-bars { max-width: 600px; }
+
+.dist-item { margin-bottom: 28px; }
+
+.dist-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.dist-row span {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--white-dim);
+  text-transform: uppercase;
+}
+
+.dist-row strong {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.bar-track {
+  height: 4px;
+  background: var(--black-4);
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-bright));
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bar-fill.animate { transform: scaleX(1); }
+
+.dist-note {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: var(--gold-dark);
+  margin-top: 6px;
+}
+
+/* ROADMAP */
+.roadmap-line {
+  position: relative;
+  padding-left: 48px;
+  margin-top: 60px;
+}
+
+.roadmap-line::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 10px; bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 60%, transparent 100%);
+}
+
+.road-phase {
+  margin-bottom: 56px;
+  position: relative;
+}
+
+.road-phase::before {
+  content: '';
+  position: absolute;
+  left: -54px; top: 8px;
+  width: 14px; height: 14px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  transition: box-shadow 0.3s;
+}
+
+.road-phase:hover::before {
+  box-shadow: 0 0 20px var(--gold);
+}
+
+.road-phase .phase-tag {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.road-phase h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 3px;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.road-phase p {
+  font-size: 15px;
+  color: var(--white-dim);
+  line-height: 1.7;
+  font-weight: 300;
+  max-width: 560px;
+}
+
+.phase-status {
+  display: inline-block;
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  padding: 4px 12px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.status-done { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid var(--gold-dark); }
+.status-active { background: rgba(201,168,76,0.08); color: var(--gold-bright); border: 1px solid var(--gold); animation: pulseBorder 2s ease infinite; }
+.status-soon { background: transparent; color: var(--white-dim); border: 1px solid #333; }
+
+@keyframes pulseBorder {
+  0%, 100% { border-color: var(--gold); }
+  50% { border-color: var(--gold-bright); box-shadow: 0 0 12px rgba(255,209,102,0.3); }
+}
+
+/* SECURITY */
+.security { background: var(--black-2); }
+
+.security-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  background: var(--gold-dark);
+  margin-top: 60px;
+}
+
+.security-item {
+  background: var(--black-3);
+  padding: 40px 36px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  transition: background 0.3s;
+}
+
+.security-item:hover { background: var(--black-4); }
+
+.security-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.security-item h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.security-item p {
+  font-size: 14px;
+  color: var(--white-dim);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* CTA */
+.cta-section {
+  text-align: center;
+  padding: 160px 10vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: 'VGD';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 400px;
+  color: rgba(201,168,76,0.02);
+  letter-spacing: 20px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.cta-section h2 {
+  font-size: clamp(48px, 7vw, 96px);
+  margin-bottom: 24px;
+}
+
+.cta-section p {
+  font-size: 18px;
+  color: var(--white-dim);
+  max-width: 500px;
+  margin: 0 auto 48px;
+  line-height: 1.7;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* FOOTER */
+footer {
+  background: var(--black-2);
+  border-top: 1px solid var(--gold-dark);
+  padding: 60px 10vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.footer-brand .logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 6px;
+  background: linear-gradient(90deg, var(--white), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.footer-brand p {
+  font-size: 13px;
+  color: var(--white-dim);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.footer-links h4 {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.footer-links a {
+  display: block;
+  font-size: 14px;
+  color: var(--white-dim);
+  text-decoration: none;
+  margin-bottom: 10px;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.footer-disclaimer {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: #444;
+  line-height: 1.8;
+}
+
+.footer-bottom {
+  background: var(--black);
+  border-top: 1px solid #1a1a1a;
+  padding: 20px 10vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: #333;
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 20px 30px; }
+  .nav-links { display: none; }
+  section { padding: 80px 6vw; }
+  .manifesto-grid { grid-template-columns: 1fr; gap: 40px; }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .token-stats { grid-template-columns: repeat(2, 1fr); }
+  .security-grid { grid-template-columns: 1fr; }
+  footer { grid-template-columns: 1fr; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+  .footer-bottom { flex-direction: column; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">VANGUARD</a>
+  <ul class="nav-links">
+    <li><a href="#manifesto">Manifesto</a></li>
+    <li><a href="#tokenomics">Tokenomics</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#security">Security</a></li>
+  </ul>
+  <a href="https://vanguard-vgd.gitbook.io/vanguard-vgd-docs/" target="_blank" class="nav-cta">Whitepaper</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-line"></div>
+  <div class="hero-tag">// The Reserve Currency of Memecoins</div>
+  <h1>VAN<br>GUARD</h1>
+  <div class="hero-sub">$VGD — Solana</div>
+  <p class="hero-desc">
+    Not here to entertain. Here to dominate.
+    While they play, we store value.
+    Gold standard. Zero tax. Community-owned.
+  </p>
+  <div class="hero-actions">
+    <a href="https://vanguard-vgd.gitbook.io/vanguard-vgd-docs/" target="_blank" class="btn-primary"><span>Read Whitepaper</span></a>
+    <a href="https://x.com/Vanguard_VGD" target="_blank" class="btn-secondary">Follow on X</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <div class="ticker-item">$VGD — Solana Network</div>
+    <div class="ticker-item">Total Supply: 21,000,000,000</div>
+    <div class="ticker-item">Zero Transaction Tax</div>
+    <div class="ticker-item">Renounced Contract</div>
+    <div class="ticker-item">Liquidity Locked 12 Months</div>
+    <div class="ticker-item">Community Owned</div>
+    <div class="ticker-item">The Front Line</div>
+    <div class="ticker-item">$VGD — Solana Network</div>
+    <div class="ticker-item">Total Supply: 21,000,000,000</div>
+    <div class="ticker-item">Zero Transaction Tax</div>
+    <div class="ticker-item">Renounced Contract</div>
+    <div class="ticker-item">Liquidity Locked 12 Months</div>
+    <div class="ticker-item">Community Owned</div>
+    <div class="ticker-item">The Front Line</div>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <div class="section-label">01 — Manifesto</div>
+  <div class="manifesto-grid">
+    <div class="manifesto-text">
+      <h2>Why VGD Exists</h2>
+      <p>Memecoins were built to provoke. Frogs, dogs, cats — an endless parade of mascots competing for attention but delivering no substance. The market is saturated with noise.</p>
+      <p><strong>VANGUARD was built to be different.</strong> We bet on the oldest and most powerful narrative in economic history: gold as a store of value, as a symbol of trust, as the standard of excellence.</p>
+      <p>$VGD is the answer for those who understand that in the crypto market, as in any war, those who arrive first with the best positioning win. This isn't luck. This is vanguard.</p>
+    </div>
+    <div class="manifesto-quote">
+      <p>While they <em>play</em>,<br>we store <em>value</em>.<br>While they shine for 48 hours,<br>we build <em>legacy</em>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section id="pillars">
+  <div class="section-label">02 — Foundation</div>
+  <h2>Three Pillars</h2>
+  <div class="pillars-grid">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <h3>Scarcity</h3>
+      <p>Supply of 21 billion references Bitcoin's hard cap. No additional minting. The total supply is fixed from day one. Forever.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <h3>Trust</h3>
+      <p>Contract ownership renounced at launch. Liquidity locked for 12 months. Open-source and fully auditable by anyone, at any time.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <h3>Community</h3>
+      <p>All assets belong to the community. Strategic decisions made through public holder voting. No dev control. No hidden wallets.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOKENOMICS -->
+<section class="tokenomics" id="tokenomics">
+  <div class="section-label">03 — Tokenomics</div>
+  <h2>Tactical Distribution</h2>
+
+  <div class="token-stats">
+    <div class="token-stat">
+      <label>Total Supply</label>
+      <div class="val">21B</div>
+      <div class="sub">Fixed forever</div>
+    </div>
+    <div class="token-stat">
+      <label>Network</label>
+      <div class="val">SOL</div>
+      <div class="sub">Solana blockchain</div>
+    </div>
+    <div class="token-stat">
+      <label>Tax</label>
+      <div class="val">0%</div>
+      <div class="sub">Buy & sell</div>
+    </div>
+    <div class="token-stat">
+      <label>Liquidity Lock</label>
+      <div class="val">12M</div>
+      <div class="sub">From launch day</div>
+    </div>
+  </div>
+
+  <div class="dist-bars" id="distBars">
+    <div class="dist-item">
+      <div class="dist-row">
+        <span>Public Liquidity (DEX)</span>
+        <strong>80%</strong>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+      <div class="dist-note">// Locked for 12 months from launch</div>
+    </div>
+    <div class="dist-item">
+      <div class="dist-row">
+        <span>Founder — Vesting</span>
+        <strong>10%</strong>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:10%"></div></div>
+      <div class="dist-note">// 12-month vesting schedule</div>
+    </div>
+    <div class="dist-item">
+      <div class="dist-row">
+        <span>Marketing & Ecosystem</span>
+        <strong>10%</strong>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:10%"></div></div>
+      <div class="dist-note">// Community-governed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="section-label">04 — Roadmap</div>
+  <h2>The Front Line</h2>
+  <div class="roadmap-line">
+    <div class="road-phase">
+      <div class="phase-status status-done">✓ Complete</div>
+      <div class="phase-tag">// Phase 01 — Genesis</div>
+      <h3>Building The Base</h3>
+      <p>Visual identity, whitepaper, Twitter and Telegram launch. Community building begins. Narrative established.</p>
+    </div>
+    <div class="road-phase">
+      <div class="phase-status status-active">◆ Active</div>
+      <div class="phase-tag">// Phase 02 — Deploy</div>
+      <h3>Solana Launch</h3>
+      <p>SPL token deployment on Solana. Liquidity added and locked. Contract renounced on launch day. Dexscreener and Jupiter listing.</p>
+    </div>
+    <div class="road-phase">
+      <div class="phase-status status-soon">○ Coming</div>
+      <div class="phase-tag">// Phase 03 — Expansion</div>
+      <h3>Organic Growth</h3>
+      <p>CoinGecko and CoinMarketCap submission. First 1,000 holders milestone. Community art contest. Strategic creator partnerships.</p>
+    </div>
+    <div class="road-phase">
+      <div class="phase-status status-soon">○ Coming</div>
+      <div class="phase-tag">// Phase 04 — Dominance</div>
+      <h3>Consolidation</h3>
+      <p>CEX listings. Active community governance. Community-voted token burn. Strategic Solana ecosystem partnerships.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="security" id="security">
+  <div class="section-label">05 — Security</div>
+  <h2>Built On Trust</h2>
+  <div class="security-grid">
+    <div class="security-item">
+      <div class="security-icon">✅</div>
+      <div>
+        <h3>Renounced Contract</h3>
+        <p>Smart contract ownership fully renounced at launch. No one — including the founders — can modify or manipulate the token after deploy.</p>
+      </div>
+    </div>
+    <div class="security-item">
+      <div class="security-icon">🔒</div>
+      <div>
+        <h3>Locked Liquidity</h3>
+        <p>100% of launch liquidity locked for a minimum of 12 months. Verifiable on-chain. Transparent. No exceptions.</p>
+      </div>
+    </div>
+    <div class="security-item">
+      <div class="security-icon">⚡</div>
+      <div>
+        <h3>Zero Tax</h3>
+        <p>No buy tax. No sell tax. No hidden fees. What you see is what you get. The gold standard has no hidden costs.</p>
+      </div>
+    </div>
+    <div class="security-item">
+      <div class="security-icon">⬛</div>
+      <div>
+        <h3>Fixed Supply</h3>
+        <p>21,000,000,000 VGD. No mint function. No inflation. The total supply is fixed from genesis. Scarcity is built into the protocol.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-label" style="justify-content:center">06 — Join The Front Line</div>
+  <h2>Step Forward.<br>Or Step Aside.</h2>
+  <p>The reserve currency of memecoins isn't coming. It's already here. The question is whether you're on the front line.</p>
+  <div class="cta-buttons">
+    <a href="https://vanguard-vgd.gitbook.io/vanguard-vgd-docs/" target="_blank" class="btn-primary"><span>Read Whitepaper</span></a>
+    <a href="https://t.me/VanguardVGD" target="_blank" class="btn-secondary">Join Telegram</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="logo">VANGUARD</span>
+    <p>The reserve currency of memecoins. Built on Solana. Community-owned from day one.</p>
+  </div>
+  <div class="footer-links">
+    <h4>// Links</h4>
+    <a href="https://vanguard-vgd.gitbook.io/vanguard-vgd-docs/" target="_blank">Whitepaper</a>
+    <a href="https://x.com/Vanguard_VGD" target="_blank">Twitter / X</a>
+    <a href="https://t.me/VanguardVGD" target="_blank">Telegram</a>
+  </div>
+  <div class="footer-disclaimer">
+    <p>⚠️ DISCLAIMER</p>
+    <br>
+    <p>This website is for informational purposes only. Nothing here constitutes financial advice. Crypto assets are high-risk and speculative. Only invest what you can afford to lose. DYOR.</p>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <p>© 2025 VANGUARD $VGD — All rights reserved</p>
+  <p>Built on Solana — @Vanguard_VGD</p>
+</div>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX - 4 + 'px';
+  cursor.style.top = e.clientY - 4 + 'px';
+});
+
+// Bar animation on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+        bar.classList.add('animate');
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+const distBars = document.getElementById('distBars');
+if (distBars) observer.observe(distBars);
+
+// Pillar hover numbers
+document.querySelectorAll('.pillar').forEach(p => {
+  p.addEventListener('mouseenter', () => {
+    p.querySelector('.pillar-num').style.transform = 'translateY(-10px)';
+  });
+  p.addEventListener('mouseleave', () => {
+    p.querySelector('.pillar-num').style.transform = 'translateY(0)';
+  });
+});
+
+document.querySelectorAll('.pillar-num').forEach(n => {
+  n.style.transition = 'transform 0.4s ease, color 0.4s';
+});
+</script>
+</body>
+</html>
